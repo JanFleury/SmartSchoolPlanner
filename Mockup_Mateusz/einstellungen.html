@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Einstellungen – Smart School Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="sidebar-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span class="sidebar-brand-text d-block">Smart School Planner</span>
+          <span class="sidebar-brand-sub">1. Lehrjahr · Semester 1</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+        <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+        <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+        <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+        <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+        <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+        <a href="einstellungen.html" class="sidebar-link active"><i class="bi bi-gear-fill"></i><span>Einstellungen</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="sidebar-avatar">MS</span>
+          <div class="min-w-0">
+            <div class="text-white fw-semibold small text-truncate">Mateusz</div>
+            <div class="text-secondary" style="font-size: 0.75rem;">Informatik EFZ</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start offcanvas-sidebar" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+        <a href="index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" id="mobileSidebarLabel">
+          <span class="sidebar-brand-icon" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-mortarboard-fill"></i></span>
+          <span class="fw-bold">Smart School Planner</span>
+        </a>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Schliessen"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <nav class="sidebar-nav">
+          <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+          <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+          <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+          <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+          <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+          <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+          <a href="einstellungen.html" class="sidebar-link active"><i class="bi bi-gear-fill"></i><span>Einstellungen</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between">
+        <button class="btn btn-outline-secondary btn-sm rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Menü öffnen">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="fw-bold">Einstellungen</span>
+        <span style="width: 34px;"></span>
+      </header>
+
+      <main class="app-content">
+        <div class="mb-4">
+          <h1 class="page-title">Einstellungen</h1>
+          <p class="page-subtitle mb-0">Passe dein Profil, Erinnerungen, Fokus-Timer und Notensystem an</p>
+        </div>
+
+        <form id="settingsForm">
+          <div class="row g-4">
+            <!-- Profil -->
+            <div class="col-lg-6">
+              <section class="ssp-card p-4 h-100">
+                <h2 class="section-heading mb-3"><i class="bi bi-person-circle text-primary me-2"></i>Schülerprofil</h2>
+                <div class="mb-3">
+                  <label for="profileName" class="form-label small fw-semibold">Name</label>
+                  <input type="text" class="form-control rounded-3" id="profileName" value="Mateusz">
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="profileClass" class="form-label small fw-semibold">Lehrjahr / Klasse</label>
+                    <input type="text" class="form-control rounded-3" id="profileClass" value="1. Lehrjahr · INF26a">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="profileSemester" class="form-label small fw-semibold">Aktuelles Semester</label>
+                    <select class="form-select rounded-3" id="profileSemester">
+                      <option selected>Semester 1 (2026/27)</option>
+                      <option>Semester 2 (2026/27)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="gradeScale" class="form-label small fw-semibold">Notensystem</label>
+                  <select class="form-select rounded-3" id="gradeScale">
+                    <option selected>Schweiz (6.0 = Bestnote, 4.0 = Genügend)</option>
+                    <option>Deutschland (1.0 = Bestnote)</option>
+                  </select>
+                </div>
+              </section>
+            </div>
+
+            <!-- Erinnerungen & Fokus-Timer -->
+            <div class="col-lg-6">
+              <section class="ssp-card p-4 h-100">
+                <h2 class="section-heading mb-3"><i class="bi bi-bell text-primary me-2"></i>Erinnerungen &amp; Fokus-Timer</h2>
+
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                  <div>
+                    <div class="fw-semibold small">Deadline-Erinnerungen</div>
+                    <div class="text-secondary" style="font-size: 0.8rem;">Warnung 2 Tage vor Prüfungen und Abgaben</div>
+                  </div>
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switchDeadlines" checked>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                  <div>
+                    <div class="fw-semibold small">Timer-Signalton</div>
+                    <div class="text-secondary" style="font-size: 0.8rem;">Benachrichtigung nach Ablauf der Fokuszeit</div>
+                  </div>
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switchTimerSound" checked>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                  <div>
+                    <div class="fw-semibold small">Wochenübersicht am Sonntag</div>
+                    <div class="text-secondary" style="font-size: 0.8rem;">Zusammenfassung offener Aufgaben anzeigen</div>
+                  </div>
+                  <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switchWeeklySummary">
+                  </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                  <div class="col-6">
+                    <label for="defaultFocusMin" class="form-label small fw-semibold">Standard Fokuszeit (Min.)</label>
+                    <input type="number" class="form-control rounded-3" id="defaultFocusMin" value="25" min="5" max="90">
+                  </div>
+                  <div class="col-6">
+                    <label for="dailyGoalMin" class="form-label small fw-semibold">Tagesziel Lernzeit (Min.)</label>
+                    <input type="number" class="form-control rounded-3" id="dailyGoalMin" value="90" min="15" max="480">
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check2 me-2"></i>Einstellungen speichern
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

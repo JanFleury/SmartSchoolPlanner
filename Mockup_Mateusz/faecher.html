@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fächer – Smart School Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="sidebar-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span class="sidebar-brand-text d-block">Smart School Planner</span>
+          <span class="sidebar-brand-sub">1. Lehrjahr · Semester 1</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+        <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+        <a href="faecher.html" class="sidebar-link active"><i class="bi bi-layers-fill"></i><span>Fächer</span></a>
+        <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+        <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+        <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+        <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="sidebar-avatar">MS</span>
+          <div class="min-w-0">
+            <div class="text-white fw-semibold small text-truncate">Mateusz</div>
+            <div class="text-secondary" style="font-size: 0.75rem;">Informatik EFZ</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start offcanvas-sidebar" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+        <a href="index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" id="mobileSidebarLabel">
+          <span class="sidebar-brand-icon" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-mortarboard-fill"></i></span>
+          <span class="fw-bold">Smart School Planner</span>
+        </a>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Schliessen"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <nav class="sidebar-nav">
+          <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+          <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+          <a href="faecher.html" class="sidebar-link active"><i class="bi bi-layers-fill"></i><span>Fächer</span></a>
+          <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+          <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+          <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+          <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between">
+        <button class="btn btn-outline-secondary btn-sm rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Menü öffnen">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="fw-bold">Fächer</span>
+        <button class="btn btn-primary btn-sm rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#subjectModal">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </header>
+
+      <main class="app-content">
+        <!-- Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="page-title">Fächer</h1>
+              <span id="subjectCountBadge" class="badge rounded-pill bg-primary-subtle text-primary fw-semibold px-3 py-2">5 Fächer</span>
+            </div>
+            <p class="page-subtitle mb-0">Verwalte deine Schulfächer mit Kürzel, Farbcodierung und Lehrperson</p>
+          </div>
+          <button id="openAddSubjectBtn" type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#subjectModal">
+            <i class="bi bi-plus-lg"></i><span>Neues Fach</span>
+          </button>
+        </div>
+
+        <!-- Subjects Card List -->
+        <section class="ssp-card overflow-hidden" aria-label="Fächerliste">
+          <div class="px-4 py-3 border-bottom bg-light bg-opacity-50 d-flex justify-content-between align-items-center">
+            <span class="small fw-bold text-uppercase text-secondary" style="letter-spacing: 0.04em;">Fach &amp; Lehrperson</span>
+            <span class="small fw-bold text-uppercase text-secondary" style="letter-spacing: 0.04em;">Kürzel &amp; Aktionen</span>
+          </div>
+
+          <div id="subjectList">
+            <!-- Mathe -->
+            <div class="subject-row" data-name="Mathe" data-code="MA" data-teacher="Hr. Keller" data-color="#ef4444">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="subject-swatch" style="background-color: #ef4444;"></span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark subject-name-text text-truncate">Mathe</div>
+                  <div class="small text-secondary subject-teacher-text">Hr. Keller</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="subject-code-badge">MA</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-icon-soft btn-edit-subject" title="Bearbeiten"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn-icon-soft btn-danger-soft btn-delete-subject" title="Löschen"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deutsch -->
+            <div class="subject-row" data-name="Deutsch" data-code="DE" data-teacher="Fr. Meier" data-color="#f59e0b">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="subject-swatch" style="background-color: #f59e0b;"></span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark subject-name-text text-truncate">Deutsch</div>
+                  <div class="small text-secondary subject-teacher-text">Fr. Meier</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="subject-code-badge">DE</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-icon-soft btn-edit-subject" title="Bearbeiten"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn-icon-soft btn-danger-soft btn-delete-subject" title="Löschen"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informatik -->
+            <div class="subject-row" data-name="Informatik" data-code="INF" data-teacher="Hr. Weber" data-color="#3b82f6">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="subject-swatch" style="background-color: #3b82f6;"></span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark subject-name-text text-truncate">Informatik</div>
+                  <div class="small text-secondary subject-teacher-text">Hr. Weber</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="subject-code-badge">INF</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-icon-soft btn-edit-subject" title="Bearbeiten"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn-icon-soft btn-danger-soft btn-delete-subject" title="Löschen"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Englisch -->
+            <div class="subject-row" data-name="Englisch" data-code="EN" data-teacher="Ms. Taylor" data-color="#8b5cf6">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="subject-swatch" style="background-color: #8b5cf6;"></span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark subject-name-text text-truncate">Englisch</div>
+                  <div class="small text-secondary subject-teacher-text">Ms. Taylor</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="subject-code-badge">EN</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-icon-soft btn-edit-subject" title="Bearbeiten"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn-icon-soft btn-danger-soft btn-delete-subject" title="Löschen"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- BWL -->
+            <div class="subject-row" data-name="BWL" data-code="BWL" data-teacher="Fr. Schmid" data-color="#10b981">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="subject-swatch" style="background-color: #10b981;"></span>
+                <div class="min-w-0">
+                  <div class="fw-bold text-dark subject-name-text text-truncate">BWL</div>
+                  <div class="small text-secondary subject-teacher-text">Fr. Schmid</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="subject-code-badge">BWL</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn-icon-soft btn-edit-subject" title="Bearbeiten"><i class="bi bi-pencil"></i></button>
+                  <button type="button" class="btn-icon-soft btn-danger-soft btn-delete-subject" title="Löschen"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Neues Fach / Fach bearbeiten -->
+  <div class="modal fade" id="subjectModal" tabindex="-1" aria-labelledby="subjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <h2 class="modal-title fs-5 fw-bold" id="subjectModalLabel">Neues Fach hinzufügen</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schliessen"></button>
+        </div>
+        <form id="subjectForm">
+          <div class="modal-body px-4 py-3">
+            <div class="row g-3 mb-3">
+              <div class="col-8">
+                <label for="subjectNameInput" class="form-label small fw-semibold">Fachname</label>
+                <input type="text" class="form-control rounded-3" id="subjectNameInput" placeholder="z. B. Physik" required>
+              </div>
+              <div class="col-4">
+                <label for="subjectCodeInput" class="form-label small fw-semibold">Kürzel</label>
+                <input type="text" class="form-control rounded-3 text-uppercase" id="subjectCodeInput" placeholder="PHY" maxlength="5" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="subjectTeacherInput" class="form-label small fw-semibold">Lehrperson</label>
+              <input type="text" class="form-control rounded-3" id="subjectTeacherInput" placeholder="z. B. Hr. Brunner">
+            </div>
+            <div>
+              <label class="form-label small fw-semibold d-block">Farbe</label>
+              <input type="hidden" id="subjectColorInput" value="#3b82f6">
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="color-option-btn" data-color="#ef4444" style="background-color: #ef4444;" aria-label="Rot"></button>
+                <button type="button" class="color-option-btn" data-color="#f59e0b" style="background-color: #f59e0b;" aria-label="Gelb"></button>
+                <button type="button" class="color-option-btn selected" data-color="#3b82f6" style="background-color: #3b82f6;" aria-label="Blau"></button>
+                <button type="button" class="color-option-btn" data-color="#8b5cf6" style="background-color: #8b5cf6;" aria-label="Violett"></button>
+                <button type="button" class="color-option-btn" data-color="#10b981" style="background-color: #10b981;" aria-label="Grün"></button>
+                <button type="button" class="color-option-btn" data-color="#ec4899" style="background-color: #ec4899;" aria-label="Pink"></button>
+                <button type="button" class="color-option-btn" data-color="#06b6d4" style="background-color: #06b6d4;" aria-label="Türkis"></button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 px-4 pb-4 pt-2">
+            <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Abbrechen</button>
+            <button type="submit" class="btn btn-primary">Speichern</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

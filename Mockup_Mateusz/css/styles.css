@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Smart School Planner – Clean Modern Stylesheet (Bootstrap 5.3 Extension)
+   ========================================================================== */
+
+:root {
+  --ssp-bg: #f4f6fb;
+  --ssp-surface: #ffffff;
+  --ssp-border: #e6ebf4;
+  --ssp-sidebar-bg: #0f172a;
+  --ssp-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --ssp-sidebar-width: 260px;
+
+  --ssp-primary: #2563eb;
+  --ssp-primary-soft: #eff6ff;
+  --ssp-text: #0f172a;
+  --ssp-muted: #64748b;
+
+  /* Consistent Subject Palette */
+  --subj-mathe: #ef4444;
+  --subj-deutsch: #f59e0b;
+  --subj-informatik: #3b82f6;
+  --subj-englisch: #8b5cf6;
+  --subj-bwl: #10b981;
+
+  --ssp-radius-lg: 1rem;
+  --ssp-radius-md: 0.75rem;
+  --ssp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --ssp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ssp-bg);
+  color: var(--ssp-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   App Shell & Sidebar
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.app-sidebar {
+  width: var(--ssp-sidebar-width);
+  background: linear-gradient(180deg, #0f172a 0%, #131e36 100%);
+  color: #cbd5e1;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.625rem 1.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+}
+
+.sidebar-brand-text {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex-grow: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.65rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.sidebar-link i {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-link:hover {
+  background-color: var(--ssp-sidebar-hover);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-link.active i {
+  opacity: 1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Mobile Offcanvas Styling */
+.offcanvas-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #131e36 100%);
+  color: #cbd5e1;
+  width: 270px !important;
+}
+
+.app-main {
+  flex-grow: 1;
+  margin-left: var(--ssp-sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-topbar {
+  background: var(--ssp-surface);
+  border-bottom: 1px solid var(--ssp-border);
+  padding: 0.75rem 1rem;
+}
+
+.app-content {
+  padding: 2rem 2.25rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    display: none;
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .app-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
+
+/* ==========================================================================
+   Page Header & Cards
+   ========================================================================== */
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ssp-text);
+  margin-bottom: 0;
+}
+
+.page-subtitle {
+  color: var(--ssp-muted);
+  font-size: 0.92rem;
+  margin-top: 0.2rem;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--ssp-surface);
+  border: 1px solid var(--ssp-border);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ssp-text);
+  box-shadow: var(--ssp-shadow-sm);
+}
+
+.ssp-card {
+  background: var(--ssp-surface);
+  border: 1px solid var(--ssp-border);
+  border-radius: var(--ssp-radius-lg);
+  box-shadow: var(--ssp-shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ssp-card-hover:hover {
+  box-shadow: var(--ssp-shadow-md);
+  border-color: #d6e0f0;
+}
+
+.section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ssp-text);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   KPI Cards (Dashboard)
+   ========================================================================== */
+
+.kpi-card {
+  border-radius: var(--ssp-radius-lg);
+  padding: 1.25rem 1.35rem;
+  border: 1px solid transparent;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ssp-shadow-md);
+}
+
+.kpi-blue {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+  border-color: #dbeafe;
+}
+
+.kpi-green {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f7fefb 100%);
+  border-color: #d1fae5;
+}
+
+.kpi-neutral {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-color: var(--ssp-border);
+}
+
+.kpi-red {
+  background: linear-gradient(135deg, #fef2f2 0%, #fffafa 100%);
+  border-color: #fee2e2;
+}
+
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ssp-text);
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 0.15rem;
+}
+
+/* Circular Mini Progress (Dashboard 70%) */
+.ring-mini {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring-mini svg {
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+}
+
+.ring-mini circle {
+  fill: none;
+  stroke-width: 5.5;
+}
+
+.ring-mini .ring-track {
+  stroke: #e2e8f0;
+}
+
+.ring-mini .ring-fill {
+  stroke: #16a34a;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+/* ==========================================================================
+   Badges, Subject Dots & Progress Bars
+   ========================================================================== */
+
+.badge-type {
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 0.55rem;
+  letter-spacing: 0.01em;
+}
+
+.badge-pruefung {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-abgabe {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-ha {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.subject-swatch {
+  width: 34px;
+  height: 22px;
+  border-radius: 0.45rem;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.subject-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.bg-mathe { background-color: var(--subj-mathe) !important; }
+.bg-deutsch { background-color: var(--subj-deutsch) !important; }
+.bg-informatik { background-color: var(--subj-informatik) !important; }
+.bg-englisch { background-color: var(--subj-englisch) !important; }
+.bg-bwl { background-color: var(--subj-bwl) !important; }
+
+.progress-clean {
+  height: 10px;
+  background-color: #eef2f7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-clean .progress-bar {
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ==========================================================================
+   Deadline Rows & Task List Items
+   ========================================================================== */
+
+.deadline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.8rem;
+  background: #f8fafd;
+  border: 1px solid #edf2f9;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.deadline-item:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  transform: translateX(3px);
+}
+
+.deadline-accent {
+  width: 5px;
+  height: 38px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--ssp-surface);
+  border: 1px solid var(--ssp-border);
+  border-radius: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.task-row:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--ssp-shadow-sm);
+}
+
+.task-row.is-done {
+  background: #fafcfd;
+}
+
+.task-row.is-done .task-title-link {
+  text-decoration: line-through;
+  color: var(--ssp-muted);
+}
+
+.task-checkbox {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.4rem !important;
+  cursor: pointer;
+  border: 2px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.task-checkbox:checked {
+  background-color: #16a34a;
+  border-color: #16a34a;
+}
+
+.task-title-link {
+  font-weight: 700;
+  color: var(--ssp-text);
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+
+.task-title-link:hover {
+  color: var(--ssp-primary);
+}
+
+.priority-indicator {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.priority-high { color: #dc2626; }
+.priority-medium { color: #f59e0b; }
+.priority-low { color: #64748b; }
+.priority-done { color: #16a34a; }
+
+/* ==========================================================================
+   Filter Bar & Controls
+   ========================================================================== */
+
+.filter-select {
+  border-radius: 0.7rem;
+  border-color: var(--ssp-border);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 2.2rem 0.5rem 0.9rem;
+  background-color: var(--ssp-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.filter-select:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border: none;
+  font-weight: 600;
+  border-radius: 0.7rem;
+  padding: 0.58rem 1.15rem;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
+}
+
+.btn-icon-soft {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  border: 1px solid var(--ssp-border);
+  background: #ffffff;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+
+.btn-icon-soft:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.btn-icon-soft.btn-danger-soft:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+/* ==========================================================================
+   Subject Row (Fächer)
+   ========================================================================== */
+
+.subject-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.subject-row:last-child {
+  border-bottom: none;
+}
+
+.subject-row:hover {
+  background-color: #f8fafd;
+}
+
+.subject-code-badge {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  letter-spacing: 0.04em;
+  min-width: 54px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Detail View & Checklist (Aufgabe Detail)
+   ========================================================================== */
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.meta-row:last-child {
+  border-bottom: none;
+}
+
+.meta-label {
+  width: 130px;
+  color: var(--ssp-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.meta-value {
+  font-weight: 600;
+  color: var(--ssp-text);
+  font-size: 0.94rem;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #edf2f9;
+  background: #fafcff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.goal-item:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.goal-item.completed span {
+  text-decoration: line-through;
+  color: var(--ssp-muted);
+}
+
+/* ==========================================================================
+   Statistiken Highlight Card
+   ========================================================================== */
+
+.highlight-effort-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  border-radius: 1rem;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.trophy-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #f59e0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.85rem;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.2);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Noten Table & Summary Pills
+   ========================================================================== */
+
+.ssp-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--ssp-muted);
+  background: #f8fafd;
+  border-bottom: 1px solid var(--ssp-border);
+  padding: 0.9rem 1.1rem;
+}
+
+.ssp-table tbody td {
+  padding: 0.95rem 1.1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 500;
+}
+
+.ssp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.grade-summary-box {
+  border-radius: 0.9rem;
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grade-summary-blue {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+.grade-summary-amber {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fde68a;
+  color: #78350f;
+}
+
+.subject-tab-pills .nav-link {
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.95rem;
+  background: #ffffff;
+  border: 1px solid var(--ssp-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.subject-tab-pills .nav-link.active {
+  background: var(--ssp-text);
+  color: #ffffff;
+  border-color: var(--ssp-text);
+}
+
+/* ==========================================================================
+   Fokus-Timer Ring
+   ========================================================================== */
+
+.timer-ring-wrapper {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+.timer-ring-wrapper svg {
+  width: 240px;
+  height: 240px;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 12;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke: url(#timerGradient);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-digits {
+  font-size: 2.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ssp-text);
+}
+
+.timer-mode-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ssp-muted);
+  margin-top: 0.35rem;
+}
+
+.timer-btn-main {
+  width: 82px;
+  height: 48px;
+  border-radius: 0.8rem;
+  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-btn-reset {
+  width: 54px;
+  height: 48px;
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.study-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  background: #f8fafd;
+  border: 1px solid #edf2f9;
+}
+
+/* Color Picker Swatches in Modal */
+.color-option-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.color-option-btn.selected {
+  transform: scale(1.12);
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+}

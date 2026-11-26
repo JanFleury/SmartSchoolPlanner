@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiken &amp; Auswertungen – Smart School Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="sidebar-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span class="sidebar-brand-text d-block">Smart School Planner</span>
+          <span class="sidebar-brand-sub">1. Lehrjahr · Semester 1</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+        <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+        <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+        <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+        <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+        <a href="statistiken.html" class="sidebar-link active"><i class="bi bi-pie-chart-fill"></i><span>Statistiken</span></a>
+        <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="sidebar-avatar">MS</span>
+          <div class="min-w-0">
+            <div class="text-white fw-semibold small text-truncate">Mateusz</div>
+            <div class="text-secondary" style="font-size: 0.75rem;">Informatik EFZ</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start offcanvas-sidebar" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+        <a href="index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" id="mobileSidebarLabel">
+          <span class="sidebar-brand-icon" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-mortarboard-fill"></i></span>
+          <span class="fw-bold">Smart School Planner</span>
+        </a>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Schliessen"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <nav class="sidebar-nav">
+          <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+          <a href="aufgaben.html" class="sidebar-link"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+          <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+          <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+          <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+          <a href="statistiken.html" class="sidebar-link active"><i class="bi bi-pie-chart-fill"></i><span>Statistiken</span></a>
+          <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between">
+        <button class="btn btn-outline-secondary btn-sm rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Menü öffnen">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="fw-bold">Statistiken</span>
+        <span style="width: 34px;"></span>
+      </header>
+
+      <main class="app-content">
+        <!-- Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h1 class="page-title d-flex align-items-center gap-2">
+              <i class="bi bi-bar-chart-fill text-primary fs-3"></i>
+              <span>Auswertungen</span>
+            </h1>
+            <p class="page-subtitle mb-0">Erledigungsquoten, Fachverteilung und wöchentliche Lernfortschritte</p>
+          </div>
+          <select class="form-select filter-select w-auto" aria-label="Zeitraum wählen">
+            <option selected>Semester 1 (2026/27)</option>
+            <option>Letzte 30 Tage</option>
+            <option>Diese Woche</option>
+          </select>
+        </div>
+
+        <!-- Primary 2-Column Section (exact Mockup Layout) -->
+        <div class="row g-4 mb-4">
+          <!-- Erledigung pro Fach -->
+          <div class="col-lg-7">
+            <section class="ssp-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-4">
+                <h2 class="section-heading">Erledigung pro Fach</h2>
+                <span class="badge bg-success-subtle text-success fw-semibold rounded-pill px-3 py-2">Ø 75.4 %</span>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold d-flex align-items-center gap-2">
+                      <span class="subject-dot bg-mathe"></span>Mathe
+                    </span>
+                    <span class="fw-bold tabular-nums">80 %</span>
+                  </div>
+                  <div class="progress progress-clean" style="height: 12px;">
+                    <div class="progress-bar bg-mathe" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold d-flex align-items-center gap-2">
+                      <span class="subject-dot bg-deutsch"></span>Deutsch
+                    </span>
+                    <span class="fw-bold tabular-nums">75 %</span>
+                  </div>
+                  <div class="progress progress-clean" style="height: 12px;">
+                    <div class="progress-bar bg-deutsch" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold d-flex align-items-center gap-2">
+                      <span class="subject-dot bg-informatik"></span>Informatik
+                    </span>
+                    <span class="fw-bold tabular-nums">60 %</span>
+                  </div>
+                  <div class="progress progress-clean" style="height: 12px;">
+                    <div class="progress-bar bg-informatik" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold d-flex align-items-center gap-2">
+                      <span class="subject-dot bg-englisch"></span>Englisch
+                    </span>
+                    <span class="fw-bold tabular-nums">92 %</span>
+                  </div>
+                  <div class="progress progress-clean" style="height: 12px;">
+                    <div class="progress-bar bg-englisch" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold d-flex align-items-center gap-2">
+                      <span class="subject-dot bg-bwl"></span>BWL
+                    </span>
+                    <span class="fw-bold tabular-nums">70 %</span>
+                  </div>
+                  <div class="progress progress-clean" style="height: 12px;">
+                    <div class="progress-bar bg-bwl" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Meister Aufwand -->
+          <div class="col-lg-5">
+            <section class="ssp-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-trophy text-warning fs-5"></i>
+                <h2 class="section-heading">Meister Aufwand</h2>
+              </div>
+
+              <div class="highlight-effort-card my-auto">
+                <div class="trophy-circle">
+                  <i class="bi bi-trophy-fill"></i>
+                </div>
+                <div class="fs-2 fw-extrabold text-dark mb-1" style="font-weight: 800;">Mathe</div>
+                <p class="mb-0 text-secondary fw-medium">
+                  <strong class="text-dark tabular-nums">42 %</strong> der offenen Aufgaben
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between small text-secondary">
+                <span>Stärkstes Fach (Erledigung):</span>
+                <span class="fw-bold text-dark"><span class="subject-dot bg-englisch me-1"></span>Englisch (92 %)</span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Secondary Summary Row -->
+        <div class="row g-3 g-xl-4">
+          <div class="col-md-4">
+            <div class="ssp-card p-4">
+              <div class="small text-secondary fw-medium mb-1">Erledigte Aufgaben (Gesamt)</div>
+              <div class="fs-3 fw-bold tabular-nums">28 <span class="fs-6 fw-normal text-secondary">von 40</span></div>
+              <div class="small text-success fw-semibold mt-1"><i class="bi bi-arrow-up-short"></i>+6 diese Woche</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="ssp-card p-4">
+              <div class="small text-secondary fw-medium mb-1">Lernzeit (Woche)</div>
+              <div class="fs-3 fw-bold tabular-nums">4 h 20 min</div>
+              <div class="small text-primary fw-semibold mt-1"><i class="bi bi-clock me-1"></i>Tagesziel: 90 min erreicht</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="ssp-card p-4">
+              <div class="small text-secondary fw-medium mb-1">Aktueller Gesamtschnitt</div>
+              <div class="fs-3 fw-bold tabular-nums">5.02</div>
+              <div class="small text-secondary mt-1">Über alle 5 aktiven Fächer</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

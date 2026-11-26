@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aufgaben – Smart School Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="sidebar-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+          <span class="sidebar-brand-text d-block">Smart School Planner</span>
+          <span class="sidebar-brand-sub">1. Lehrjahr · Semester 1</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Hauptnavigation">
+        <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+        <a href="aufgaben.html" class="sidebar-link active"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+        <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+        <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+        <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+        <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+        <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="sidebar-avatar">MS</span>
+          <div class="min-w-0">
+            <div class="text-white fw-semibold small text-truncate">Mateusz</div>
+            <div class="text-secondary" style="font-size: 0.75rem;">Informatik EFZ</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start offcanvas-sidebar" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+        <a href="index.html" class="d-flex align-items-center gap-2 text-white text-decoration-none" id="mobileSidebarLabel">
+          <span class="sidebar-brand-icon" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-mortarboard-fill"></i></span>
+          <span class="fw-bold">Smart School Planner</span>
+        </a>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Schliessen"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <nav class="sidebar-nav">
+          <a href="index.html" class="sidebar-link"><i class="bi bi-house-door"></i><span>Dashboard</span></a>
+          <a href="aufgaben.html" class="sidebar-link active"><i class="bi bi-check2-square"></i><span>Aufgaben</span></a>
+          <a href="faecher.html" class="sidebar-link"><i class="bi bi-layers"></i><span>Fächer</span></a>
+          <a href="noten.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Noten</span></a>
+          <a href="timer.html" class="sidebar-link"><i class="bi bi-clock"></i><span>Timer</span></a>
+          <a href="statistiken.html" class="sidebar-link"><i class="bi bi-pie-chart"></i><span>Statistiken</span></a>
+          <a href="einstellungen.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Einstellungen</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between">
+        <button class="btn btn-outline-secondary btn-sm rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Menü öffnen">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="fw-bold">Aufgaben</span>
+        <button class="btn btn-primary btn-sm rounded-3" type="button" data-bs-toggle="modal" data-bs-target="#newTaskModal">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </header>
+
+      <main class="app-content">
+        <!-- Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="page-title">Aufgaben</h1>
+              <span id="visibleTaskCount" class="badge rounded-pill bg-primary-subtle text-primary fw-semibold px-3 py-2">4 Aufgaben</span>
+            </div>
+            <p class="page-subtitle mb-0">Filtere nach Fach, Status, Priorität oder Zeitraum und verfolge deinen Fortschritt</p>
+          </div>
+          <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#newTaskModal">
+            <i class="bi bi-plus-lg"></i><span>Neue Aufgabe</span>
+          </button>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <section class="ssp-card p-3 mb-4" aria-label="Filter und Sortierung">
+          <div class="row g-2 g-md-3 align-items-center">
+            <div class="col-6 col-md-3">
+              <select id="filterSubject" class="form-select filter-select" aria-label="Nach Fach filtern">
+                <option value="all">Fach: Alle</option>
+                <option value="Mathe">Mathe</option>
+                <option value="Informatik">Informatik</option>
+                <option value="Deutsch">Deutsch</option>
+                <option value="Englisch">Englisch</option>
+                <option value="BWL">BWL</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="filterStatus" class="form-select filter-select" aria-label="Nach Status filtern">
+                <option value="all">Status: Alle</option>
+                <option value="offen">Offen</option>
+                <option value="erledigt">Erledigt</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="filterPriority" class="form-select filter-select" aria-label="Nach Priorität filtern">
+                <option value="all">Priorität: Alle</option>
+                <option value="hoch">Hoch (!!)</option>
+                <option value="mittel">Mittel (!)</option>
+                <option value="niedrig">Niedrig</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="filterPeriod" class="form-select filter-select" aria-label="Nach Zeitraum filtern">
+                <option value="all">Zeitraum: Alle</option>
+                <option value="woche">Diese Woche</option>
+                <option value="naechste">Nächste Woche</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Task List -->
+        <section id="taskList" class="d-flex flex-column gap-3" aria-label="Aufgabenliste">
+          <!-- Task 1: Mathe – Prüfung -->
+          <div class="task-row" data-subject="Mathe" data-status="offen" data-priority="hoch" data-period="woche" data-progress="0">
+            <input class="form-check-input task-checkbox m-0" type="checkbox" aria-label="Mathe – Prüfung abhaken">
+            <span class="subject-dot bg-mathe d-none d-sm-inline-block"></span>
+            <div class="flex-grow-1 min-w-0">
+              <a href="aufgabe-detail.html" class="task-title-link d-block text-truncate">Mathe – Prüfung</a>
+              <div class="small text-secondary mt-1">
+                <i class="bi bi-calendar3 me-1"></i>Fr, 21. Nov.
+              </div>
+            </div>
+            <span class="badge-type badge-pruefung">Prüfung</span>
+            <span class="priority-indicator priority-high" title="Priorität: Hoch">!!</span>
+            <div class="task-progress-col d-none d-md-block" style="width: 150px;">
+              <div class="d-flex justify-content-end small fw-bold mb-1 tabular-nums task-pct-label">0 %</div>
+              <div class="progress progress-clean">
+                <div class="progress-bar bg-primary" style="width: 0%"></div>
+              </div>
+            </div>
+            <a href="aufgabe-detail.html" class="btn-icon-soft" title="Details öffnen"><i class="bi bi-chevron-right"></i></a>
+          </div>
+
+          <!-- Task 2: Informatik – Projekt -->
+          <div class="task-row" data-subject="Informatik" data-status="offen" data-priority="mittel" data-period="naechste" data-progress="60">
+            <input class="form-check-input task-checkbox m-0" type="checkbox" aria-label="Informatik – Projekt abhaken">
+            <span class="subject-dot bg-informatik d-none d-sm-inline-block"></span>
+            <div class="flex-grow-1 min-w-0">
+              <a href="aufgabe-detail.html" class="task-title-link d-block text-truncate">Informatik – Projekt</a>
+              <div class="small text-secondary mt-1">
+                <i class="bi bi-calendar3 me-1"></i>Mo, 24. Nov.
+              </div>
+            </div>
+            <span class="badge-type badge-abgabe">Abgabe</span>
+            <span class="priority-indicator priority-medium" title="Priorität: Mittel">!</span>
+            <div class="task-progress-col d-none d-md-block" style="width: 150px;">
+              <div class="d-flex justify-content-end small fw-bold mb-1 tabular-nums task-pct-label">60 %</div>
+              <div class="progress progress-clean">
+                <div class="progress-bar bg-primary" style="width: 60%"></div>
+              </div>
+            </div>
+            <a href="aufgabe-detail.html" class="btn-icon-soft" title="Details öffnen"><i class="bi bi-chevron-right"></i></a>
+          </div>
+
+          <!-- Task 3: Deutsch – Analyse -->
+          <div class="task-row is-done" data-subject="Deutsch" data-status="erledigt" data-priority="niedrig" data-period="woche" data-progress="100">
+            <input class="form-check-input task-checkbox m-0" type="checkbox" checked aria-label="Deutsch – Analyse abhaken">
+            <span class="subject-dot bg-deutsch d-none d-sm-inline-block"></span>
+            <div class="flex-grow-1 min-w-0">
+              <a href="aufgabe-detail.html" class="task-title-link d-block text-truncate">Deutsch – Analyse</a>
+              <div class="small text-secondary mt-1">
+                <i class="bi bi-calendar3 me-1"></i>Di, 18. Nov.
+              </div>
+            </div>
+            <span class="badge-type badge-ha">HA</span>
+            <span class="priority-indicator priority-done" title="Erledigt"><i class="bi bi-check-lg"></i></span>
+            <div class="task-progress-col d-none d-md-block" style="width: 150px;">
+              <div class="d-flex justify-content-end small fw-bold mb-1 tabular-nums task-pct-label">100 %</div>
+              <div class="progress progress-clean">
+                <div class="progress-bar bg-success" style="width: 100%"></div>
+              </div>
+            </div>
+            <a href="aufgabe-detail.html" class="btn-icon-soft" title="Details öffnen"><i class="bi bi-chevron-right"></i></a>
+          </div>
+
+          <!-- Task 4: Englisch – Vokabeln -->
+          <div class="task-row" data-subject="Englisch" data-status="offen" data-priority="mittel" data-period="naechste" data-progress="0">
+            <input class="form-check-input task-checkbox m-0" type="checkbox" aria-label="Englisch – Vokabeln abhaken">
+            <span class="subject-dot bg-englisch d-none d-sm-inline-block"></span>
+            <div class="flex-grow-1 min-w-0">
+              <a href="aufgabe-detail.html" class="task-title-link d-block text-truncate">Englisch – Vokabeln</a>
+              <div class="small text-secondary mt-1">
+                <i class="bi bi-calendar3 me-1"></i>Mi, 26. Nov.
+              </div>
+            </div>
+            <span class="badge-type badge-ha">HA</span>
+            <span class="priority-indicator priority-medium" title="Priorität: Mittel">!</span>
+            <div class="task-progress-col d-none d-md-block" style="width: 150px;">
+              <div class="d-flex justify-content-end small fw-bold mb-1 tabular-nums task-pct-label">0 %</div>
+              <div class="progress progress-clean">
+                <div class="progress-bar bg-primary" style="width: 0%"></div>
+              </div>
+            </div>
+            <a href="aufgabe-detail.html" class="btn-icon-soft" title="Details öffnen"><i class="bi bi-chevron-right"></i></a>
+          </div>
+        </section>
+
+        <!-- Empty Filter State -->
+        <div id="taskEmptyState" class="ssp-card p-5 text-center d-none mt-3">
+          <i class="bi bi-funnel text-secondary fs-1"></i>
+          <h3 class="h6 fw-bold mt-3">Keine Aufgaben gefunden</h3>
+          <p class="small text-secondary mb-3">Für die gewählten Filter gibt es aktuell keine passenden Einträge.</p>
+          <button id="resetFiltersBtn" type="button" class="btn btn-outline-primary btn-sm rounded-3">Filter zurücksetzen</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Neue Aufgabe -->
+  <div class="modal fade" id="newTaskModal" tabindex="-1" aria-labelledby="newTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <h2 class="modal-title fs-5 fw-bold" id="newTaskModalLabel">Neue Aufgabe erstellen</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schliessen"></button>
+        </div>
+        <form id="newTaskForm">
+          <div class="modal-body px-4 py-3">
+            <div class="mb-3">
+              <label for="taskTitleInput" class="form-label small fw-semibold">Titel</label>
+              <input type="text" class="form-control rounded-3" id="taskTitleInput" placeholder="z. B. Kapitel 4 zusammenfassen" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="taskSubjectInput" class="form-label small fw-semibold">Fach</label>
+                <select class="form-select rounded-3" id="taskSubjectInput">
+                  <option value="Mathe">Mathe</option>
+                  <option value="Informatik">Informatik</option>
+                  <option value="Deutsch">Deutsch</option>
+                  <option value="Englisch">Englisch</option>
+                  <option value="BWL">BWL</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="taskTypeInput" class="form-label small fw-semibold">Typ</label>
+                <select class="form-select rounded-3" id="taskTypeInput">
+                  <option value="Prüfung">Prüfung</option>
+                  <option value="Abgabe">Abgabe</option>
+                  <option value="HA">HA (Hausaufgabe)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="taskPriorityInput" class="form-label small fw-semibold">Priorität</label>
+                <select class="form-select rounded-3" id="taskPriorityInput">
+                  <option value="hoch">Hoch</option>
+                  <option value="mittel" selected>Mittel</option>
+                  <option value="niedrig">Niedrig</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="taskDateInput" class="form-label small fw-semibold">Fällig am</label>
+                <input type="date" class="form-control rounded-3" id="taskDateInput" value="2026-11-27">
+              </div>
+            </div>
+            <div>
+              <label for="taskDescInput" class="form-label small fw-semibold">Beschreibung (optional)</label>
+              <textarea class="form-control rounded-3" id="taskDescInput" rows="2" placeholder="Wichtige Hinweise oder Seitenangaben..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 px-4 pb-4 pt-2">
+            <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Abbrechen</button>
+            <button type="submit" class="btn btn-primary">Aufgabe speichern</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
