@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hausaufgaben, Tests und To-dos in einer interaktiven Schulplan-Demo."
+    />
+    <meta name="theme-color" content="#231d39" />
+    <title>Schulplan – Webdemo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt</a>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#aufgaben">
+          <span class="brand-icon" aria-hidden="true">✓</span>
+          <span>Schulplan<small>Webdemo</small></span>
+        </a>
+        <nav class="navigation" aria-label="Schulplan-Bereiche">
+          <a href="#aufgaben" data-page="aufgaben" aria-current="page"
+            ><span aria-hidden="true">▤</span> Hausaufgaben &amp; Tests</a
+          >
+          <a href="#todo" data-page="todo"
+            ><span aria-hidden="true">☷</span> To-do-Listen</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <p>Beispieldaten zum Ausprobieren</p>
+          <button id="reset" class="sidebar-button" type="button">
+            Demo zurücksetzen
+          </button>
+        </div>
+      </aside>
+
+      <main id="main" class="workspace">
+        <header class="topbar">
+          <span id="breadcrumb">Hausaufgaben &amp; Tests</span>
+          <time id="today"></time>
+        </header>
+        <div class="content">
+          <section id="planner-page" aria-labelledby="planner-title">
+            <header class="hero">
+              <div>
+                <h1 id="planner-title">Dein Schulplan</h1>
+                <p>Hausaufgaben und Tests an einem Ort.</p>
+                <button class="primary" type="button" data-action="new-entry">
+                  <span aria-hidden="true">+</span> Neuer Eintrag
+                </button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="paper paper-back"></div>
+                <div class="paper paper-front">
+                  <b>✓</b><i></i><i></i><i></i>
+                </div>
+                <span class="sparkle">✦</span>
+              </div>
+            </header>
+
+            <div class="stats" aria-label="Übersicht">
+              <div class="stat">
+                <span class="stat-icon purple" aria-hidden="true">▤</span>
+                <div>
+                  <strong id="open-count">0</strong><span>Offene Einträge</span>
+                </div>
+              </div>
+              <div class="stat">
+                <span class="stat-icon orange" aria-hidden="true">◷</span>
+                <div>
+                  <strong id="week-count">0</strong
+                  ><span>In den nächsten 7 Tagen</span>
+                </div>
+              </div>
+              <div class="stat">
+                <span class="stat-icon green" aria-hidden="true">✓</span>
+                <div>
+                  <strong id="done-count">0</strong><span>Erledigt</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="planner-grid">
+              <section
+                class="panel entries-panel"
+                aria-labelledby="entries-title"
+              >
+                <div class="panel-head">
+                  <h2 id="entries-title">Meine Einträge</h2>
+                  <span
+                    class="counter"
+                    id="entry-count"
+                    aria-live="polite"
+                  ></span>
+                </div>
+                <div class="entry-filters">
+                  <div
+                    class="segmented"
+                    role="group"
+                    aria-label="Status filtern"
+                  >
+                    <button type="button" data-status="all" aria-pressed="true">
+                      Alle
+                    </button>
+                    <button
+                      type="button"
+                      data-status="open"
+                      aria-pressed="false"
+                    >
+                      Offen
+                    </button>
+                    <button
+                      type="button"
+                      data-status="done"
+                      aria-pressed="false"
+                    >
+                      Erledigt
+                    </button>
+                  </div>
+                  <label class="visually-hidden" for="entry-search"
+                    >Einträge suchen</label
+                  >
+                  <input
+                    type="search"
+                    id="entry-search"
+                    placeholder="Einträge suchen"
+                  />
+                  <label class="visually-hidden" for="entry-kind"
+                    >Nach Art filtern</label
+                  >
+                  <select id="entry-kind">
+                    <option value="all">Alle Arten</option>
+                    <option value="homework">Hausaufgaben</option>
+                    <option value="test">Tests</option>
+                  </select>
+                </div>
+                <div id="selected-day" class="selected-day" hidden>
+                  <span id="selected-date"></span>
+                  <button
+                    type="button"
+                    class="text-button"
+                    data-action="clear-date"
+                  >
+                    Datum entfernen
+                  </button>
+                </div>
+                <ul class="entry-list" id="entry-list"></ul>
+                <p id="entry-empty" class="empty" hidden></p>
+              </section>
+
+              <section
+                class="panel calendar-panel"
+                aria-labelledby="calendar-title"
+              >
+                <div class="panel-head">
+                  <h2 id="calendar-title">Kalender</h2>
+                  <button class="text-button" type="button" data-action="today">
+                    Heute
+                  </button>
+                </div>
+                <div class="calendar-navigation">
+                  <button
+                    type="button"
+                    class="icon-button"
+                    data-action="previous-month"
+                    aria-label="Vorheriger Monat"
+                  >
+                    ‹
+                  </button>
+                  <h3 id="month-label" aria-live="polite"></h3>
+                  <button
+                    type="button"
+                    class="icon-button"
+                    data-action="next-month"
+                    aria-label="Nächster Monat"
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="weekdays" aria-hidden="true">
+                  <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span
+                  ><span>Fr</span><span>Sa</span><span>So</span>
+                </div>
+                <div
+                  class="calendar-days"
+                  id="calendar-days"
+                  role="group"
+                  aria-label="Tag auswählen"
+                ></div>
+                <p class="legend">
+                  <span aria-hidden="true"></span> Offene Einträge
+                </p>
+              </section>
+            </div>
+          </section>
+
+          <section id="todo-page" aria-labelledby="todo-title" hidden>
+            <header class="hero todo-hero">
+              <div>
+                <h1 id="todo-title">Deine To-do-Listen</h1>
+                <p>Sammle Aufgaben in Listen und hake sie ab.</p>
+                <button class="primary" type="button" data-action="new-list">
+                  <span aria-hidden="true">+</span> Neue Liste
+                </button>
+              </div>
+            </header>
+            <div class="todo-grid" id="todo-lists"></div>
+            <p class="panel empty" id="todo-empty" hidden>
+              Erstelle eine Liste für deine nächste Aufgabe.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="entry-dialog" aria-labelledby="entry-dialog-title">
+      <form id="entry-form">
+        <h2 id="entry-dialog-title">Neuer Eintrag</h2>
+        <label for="entry-title">Titel</label>
+        <input
+          id="entry-title"
+          name="title"
+          required
+          maxlength="100"
+          placeholder="z. B. Bruchrechnen üben"
+          autofocus
+        />
+        <label for="entry-subject">Fach</label>
+        <input
+          id="entry-subject"
+          name="subject"
+          required
+          maxlength="50"
+          placeholder="z. B. Mathematik"
+        />
+        <div class="form-grid">
+          <div>
+            <label for="entry-type">Art</label
+            ><select id="entry-type" name="kind">
+              <option value="homework">Hausaufgabe</option>
+              <option value="test">Test</option>
+            </select>
+          </div>
+          <div>
+            <label for="entry-date">Fällig am</label
+            ><input id="entry-date" name="date" type="date" required />
+          </div>
+        </div>
+        <label for="entry-notes">Notizen <span>(optional)</span></label>
+        <textarea
+          id="entry-notes"
+          name="notes"
+          rows="2"
+          maxlength="300"
+        ></textarea>
+        <div class="dialog-actions">
+          <button class="secondary" type="button" data-close>Abbrechen</button>
+          <button class="primary" type="submit">Speichern</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="list-dialog" aria-labelledby="list-dialog-title">
+      <form id="list-form">
+        <h2 id="list-dialog-title">Neue Liste</h2>
+        <label for="list-name">Listenname</label>
+        <input id="list-name" name="name" required maxlength="80" autofocus />
+        <div class="dialog-actions">
+          <button class="secondary" type="button" data-close>Abbrechen</button>
+          <button class="primary" type="submit">Speichern</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <div class="dialog-actions">
+          <button class="secondary" value="cancel" autofocus>Abbrechen</button>
+          <button class="danger" value="confirm" id="confirm-button">
+            Löschen
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <p id="announcement" class="visually-hidden" role="status"></p>
+    <noscript
+      ><p class="no-script">
+        Aktiviere JavaScript, um die Schulplan-Demo zu nutzen.
+      </p></noscript
+    >
+  </body>
+</html>
