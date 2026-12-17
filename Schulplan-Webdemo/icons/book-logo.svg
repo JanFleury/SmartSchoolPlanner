@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Offenes Buch">
+  <path fill="#fff" d="M64 82c75-12 151-4 192 34v300c-48-35-119-44-192-26V82Zm384 0c-75-12-151-4-192 34v300c48-35 119-44 192-26V82Z"/>
+  <path fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width="17" d="M78 350c57-35 119-30 178 15 45-57 112-81 178-174"/>
+  <path fill="none" stroke="#111" stroke-linecap="round" stroke-width="7" d="M256 117v292"/>
+</svg>
