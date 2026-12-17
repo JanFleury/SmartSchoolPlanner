@@ -1,0 +1,27 @@
+{
+  "id": "./index.html",
+  "name": "Schulplan – Lern-App",
+  "short_name": "Schulplan",
+  "description": "Dein persönlicher Schulplan mit Aufgaben, Lernzeiten und Stundenplan.",
+  "lang": "de-CH",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f5f9",
+  "theme_color": "#231d39",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
